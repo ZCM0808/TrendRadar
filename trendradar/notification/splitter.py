@@ -2130,7 +2130,7 @@ def _format_dax_tip_text(tip: Dict[str, str], format_type: str) -> str:
             if "函数签名" in parsed:
                 lines.append("• <b>函数签名 / 语法</b>:")
                 sig = html_lib.escape(parsed["函数签名"])
-                lines.append(f'<pre><code class="language-sql">{sig}</code></pre>')
+                lines.append(f'<code>{sig}</code>')
                 lines.append("")
 
             # 3. 痛点背景 / 机制逻辑 / 根因分析
@@ -2146,7 +2146,7 @@ def _format_dax_tip_text(tip: Dict[str, str], format_type: str) -> str:
                     label = "官方推荐正例 (Best Practice)" if tag == "官方推荐正例" else tag
                     lines.append(f"• <b>{html_lib.escape(label)}</b>:")
                     code_val = html_lib.escape(parsed[tag])
-                    lines.append(f'<pre><code class="language-sql">{code_val}</code></pre>')
+                    lines.append(f'<code>{code_val}</code>')
                     lines.append("")
 
             # 5. 避坑防错与避障要点
@@ -2155,7 +2155,7 @@ def _format_dax_tip_text(tip: Dict[str, str], format_type: str) -> str:
                     lines.append(f"• <b>{html_lib.escape(tag)}</b>:")
                     neg = html_lib.escape(parsed[tag])
                     if any(sym in neg for sym in ["=", "(", ")", "[", "]", "--"]):
-                        lines.append(f'<pre><code class="language-sql">{neg}</code></pre>')
+                        lines.append(f'<code>{neg}</code>')
                     else:
                         lines.append(neg)
                     lines.append("")
@@ -2300,7 +2300,7 @@ def _format_sql_tip_text(tip: Dict, format_type: str) -> str:
         if scenario:
             parts.append(f"• <b>适用场景</b>：{_html.escape(scenario)}")
         if sql_code:
-            parts.append(f'<pre><code class="language-sql">{_html.escape(sql_code)}</code></pre>')
+            parts.append(f'<code>{_html.escape(sql_code)}</code>')
         if pitfall:
             parts.append(f"• <b>避坑要点</b>：{_html.escape(pitfall)}")
         return "\n\n".join(parts)
